@@ -16,3 +16,27 @@ class SavingsAccountBad extends AccountBad {
   }
 }
 */
+
+interface IAccount {
+  withdraw(amount: number): void;
+}
+
+class RegularAccount implements IAccount {
+  balance = 1000;
+  withdraw(amount: number) {
+    this.balance -= amount;
+    console.log(`Баланс: ${this.balance}`);
+  }
+}
+
+class SavingsAccount implements IAccount {
+  balance = 1000;
+  withdraw(amount: number) {
+    if (amount > this.balance) {
+      console.log("Недостатньо грошей!");
+      return;
+    }
+    this.balance -= amount;
+    console.log(`Баланс: ${this.balance}`);
+  }
+}

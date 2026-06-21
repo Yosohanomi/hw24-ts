@@ -18,3 +18,40 @@ class TaxCalculatorBad {
   }
 }
 */
+
+interface ITaxCalculator {
+  calculate(amount: number):number
+}
+
+class SmallCompany implements ITaxCalculator {
+  calculate(amount: number): number {
+    return amount * 0.1;
+  }
+}
+
+class CorporationCompany implements ITaxCalculator {
+  calculate(amount: number): number {
+    return amount * 0.2;
+  }
+}
+class NonprofitCompany implements ITaxCalculator {
+  calculate(amount: number): number {
+    return 0;
+  }
+}
+
+class UnknownCompany implements ITaxCalculator {
+  calculate(amount: number): number {
+    throw new Error("Unknown company type");
+  }
+}
+
+class TaxCalculator {
+  constructor(
+    private companyPayment:ITaxCalculator
+  ) {}
+
+  taxPay (amount:number) {
+    this.companyPayment.calculate(amount)
+  }
+}
